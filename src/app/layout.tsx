@@ -1,18 +1,12 @@
 import type { Metadata } from "next";
-import { Inter, Orbitron, JetBrains_Mono } from "next/font/google";
+import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
 
-const inter = Inter({
+const beVietnam = Be_Vietnam_Pro({
   subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-sans",
-  display: "swap",
-});
-
-const orbitron = Orbitron({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800", "900"],
-  variable: "--font-display",
   display: "swap",
 });
 
@@ -31,15 +25,22 @@ export const metadata: Metadata = {
   description: siteConfig.description,
 };
 
+/** Applies the saved light/dark choice before paint (avoids a theme flash). */
+const themeScript = `try{if(localStorage.getItem('vr-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}`;
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="vi"
-      className={`${inter.variable} ${orbitron.variable} ${jetbrainsMono.variable}`}
+      className={`${beVietnam.variable} ${jetbrainsMono.variable}`}
+      style={{ ["--font-display" as string]: "var(--font-sans)" }}
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-screen">{children}</body>
     </html>
   );

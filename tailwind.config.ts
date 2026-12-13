@@ -13,7 +13,7 @@ const config: Config = {
       center: true,
       padding: "1rem",
       screens: {
-        "2xl": "1240px",
+        "2xl": "1280px",
       },
     },
     extend: {
@@ -55,6 +55,18 @@ const config: Config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        heading: "hsl(var(--heading))",
+        line: "hsl(var(--line))",
+        gold: {
+          DEFAULT: "#ffd24a",
+          soft: "#ffe9a8",
+          deep: "#f5a524",
+        },
+        lacquer: {
+          DEFAULT: "#8a1218",
+          deep: "#5e0b10",
+          dark: "#6b0a10",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -67,15 +79,15 @@ const config: Config = {
         mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       boxShadow: {
-        glow: "0 0 40px -8px hsl(var(--primary) / 0.55)",
-        "glow-accent": "0 0 40px -8px hsl(var(--accent) / 0.55)",
-        card: "0 8px 30px -12px rgba(0,0,0,0.6)",
+        glow: "0 6px 18px -8px rgb(255 190 40 / 0.9)",
+        "glow-accent": "0 6px 18px -8px rgb(255 190 40 / 0.9)",
+        card: "var(--card-shadow)",
       },
       backgroundImage: {
         "gradient-brand":
-          "linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%)",
+          "linear-gradient(135deg, #fff1b8 0%, #ffd24a 40%, #f5a524 100%)",
         "gradient-brand-soft":
-          "linear-gradient(135deg, hsl(var(--primary) / 0.16) 0%, hsl(var(--accent) / 0.16) 100%)",
+          "linear-gradient(135deg, rgb(255 210 74 / 0.22) 0%, rgb(245 165 36 / 0.16) 100%)",
       },
       keyframes: {
         "accordion-down": {

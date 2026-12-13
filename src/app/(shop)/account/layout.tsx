@@ -19,7 +19,7 @@ export default async function AccountLayout({
   return (
     <div className="container-page space-y-6 py-8">
       <div className="flex flex-wrap items-end justify-between gap-2">
-        <h1 className="font-display text-2xl font-extrabold uppercase">Tài khoản của tôi</h1>
+        <h1 className="text-2xl font-extrabold text-heading">Tài khoản của tôi</h1>
         <p className="text-sm text-muted-foreground">
           Xin chào, <span className="font-semibold text-foreground">{user.displayName}</span>
         </p>

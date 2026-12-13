@@ -1,23 +1,19 @@
 import { HeroSection } from "@/components/home/hero-section";
-import { StatsBar } from "@/components/home/stats-bar";
-import { ActivityTicker } from "@/components/home/activity-ticker";
+import { ExploreCategories } from "@/components/home/explore-categories";
 import { FeaturedSection } from "@/components/home/featured-section";
 import { NewArrivalsSection } from "@/components/home/new-arrivals-section";
 import { ServicesSection } from "@/components/home/services-section";
+import { BuySteps } from "@/components/home/buy-steps";
 
 export default function HomePage() {
   return (
-    <div className="space-y-14 pb-16 sm:space-y-20">
+    <div className="space-y-12 pb-8 sm:space-y-14">
       <HeroSection />
-
-      <section className="container-page space-y-6">
-        <StatsBar />
-        <ActivityTicker />
-      </section>
-
+      <ExploreCategories />
       <FeaturedSection />
       <NewArrivalsSection />
       <ServicesSection />
+      <BuySteps />
     </div>
   );
 }

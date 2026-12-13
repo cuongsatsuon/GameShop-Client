@@ -10,24 +10,20 @@ interface BrandLogoProps {
   href?: string;
 }
 
-/** The VUAROLOX wordmark: gradient controller tile + two-tone text. */
-export function BrandLogo({
-  className,
-  withTagline = true,
-  href = "/",
-}: BrandLogoProps) {
+/** VUAROLOX wordmark: gold lacquer tile + cream/gold two-tone text. */
+export function BrandLogo({ className, withTagline = true, href = "/" }: BrandLogoProps) {
   return (
-    <Link href={href} className={cn("group flex items-center gap-2.5", className)}>
-      <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-brand shadow-glow transition-transform group-hover:scale-105">
-        <Gamepad2 className="h-5 w-5 text-white" />
+    <Link href={href} className={cn("group flex shrink-0 items-center gap-2", className)} aria-label={`Trang chủ ${siteConfig.name}`}>
+      <span className="grid h-10 w-10 place-items-center rounded-xl border border-[#ffd24a]/70 bg-gradient-brand shadow-glow transition-transform group-hover:scale-105">
+        <Gamepad2 className="h-5 w-5 text-[#6b0a10]" />
       </span>
       <span className="leading-none">
-        <span className="font-display text-xl font-extrabold tracking-tight">
+        <span className="text-lg font-extrabold tracking-tight">
           <span className="text-foreground">{siteConfig.wordmark.first}</span>
-          <span className="text-primary">{siteConfig.wordmark.second}</span>
+          <span className="text-gradient-brand">{siteConfig.wordmark.second}</span>
         </span>
         {withTagline && (
-          <span className="mt-1 block text-[10px] font-medium tracking-[0.2em] text-muted-foreground">
+          <span className="mt-1 block text-[10px] font-semibold tracking-[0.2em] text-muted-foreground">
             {siteConfig.tagline}
           </span>
         )}

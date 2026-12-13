@@ -19,7 +19,7 @@ export default async function AllNickPage({
       <Breadcrumb items={[{ label: "Trang chủ", href: "/" }, { label: "Tất cả sản phẩm" }]} />
 
       <div>
-        <h1 className="font-display text-3xl font-extrabold uppercase">
+        <h1 className="text-3xl font-extrabold text-heading">
           {q ? q : (
             <>
               Tất cả <span className="text-gradient-brand">sản phẩm</span>

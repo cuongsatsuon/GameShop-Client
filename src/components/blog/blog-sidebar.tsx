@@ -7,7 +7,7 @@ export function BlogSidebar() {
   return (
     <aside className="space-y-6">
       <div className="surface p-5">
-        <h3 className="mb-3 font-display text-sm font-bold uppercase">Danh mục</h3>
+        <h3 className="mb-3 text-sm font-bold text-heading">Danh mục</h3>
         <ul className="space-y-1">
           {blogCategories.map((c) => (
             <li
@@ -24,7 +24,7 @@ export function BlogSidebar() {
       </div>
 
       <div className="surface bg-gradient-brand-soft p-5">
-        <h3 className="mb-2 flex items-center gap-2 font-display text-sm font-bold uppercase">
+        <h3 className="mb-2 flex items-center gap-2 text-sm font-bold text-heading">
           <Mail className="h-4 w-4" /> Đăng ký nhận tin
         </h3>
         <p className="mb-3 text-xs text-muted-foreground">

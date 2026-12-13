@@ -37,7 +37,7 @@ export default async function AccountWithdrawPage() {
 
   return (
     <div className="space-y-6">
-      <h2 className="font-display text-lg font-bold uppercase">Rút tiền về ngân hàng</h2>
+      <h2 className="text-lg font-bold text-heading">Rút tiền về ngân hàng</h2>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <WithdrawForm balance={user.balance} />

@@ -35,7 +35,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
         <Badge variant="gradient">{post.category}</Badge>
 
-        <h1 className="font-display text-3xl font-extrabold uppercase sm:text-4xl">{post.title}</h1>
+        <h1 className="text-3xl font-extrabold sm:text-4xl text-heading">{post.title}</h1>
 
         <div className="flex flex-wrap gap-4 text-sm text-muted-foreground">
           <span className="flex items-center gap-1">

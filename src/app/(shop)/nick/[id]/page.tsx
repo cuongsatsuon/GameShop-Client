@@ -49,7 +49,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
         <div className="space-y-5">
           <Badge variant="gradient">{account.game}</Badge>
 
-          <h1 className="font-display text-3xl font-extrabold uppercase">
+          <h1 className="text-3xl font-extrabold text-heading">
             {account.game} · {account.tier}
           </h1>
 

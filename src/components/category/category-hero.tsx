@@ -27,7 +27,7 @@ export function CategoryHero({
         {icon}
       </span>
       <div>
-        <h1 className="font-display text-3xl font-extrabold uppercase">{name}</h1>
+        <h1 className="text-3xl font-extrabold text-heading">{name}</h1>
         <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
           <span>
             <b className="text-foreground">{total}</b> nick đang bán

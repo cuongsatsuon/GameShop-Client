@@ -18,7 +18,7 @@ export default function ContactPage() {
       <Breadcrumb items={[{ label: "Trang chủ", href: "/" }, { label: "Liên hệ" }]} />
 
       <div className="space-y-1">
-        <h1 className="font-display text-3xl font-extrabold uppercase">
+        <h1 className="text-3xl font-extrabold text-heading">
           Liên <span className="text-gradient-brand">Hệ</span>
         </h1>
         <p className="text-sm text-muted-foreground">

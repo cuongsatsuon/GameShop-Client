@@ -10,7 +10,7 @@ export default function PrivacyPage() {
           items={[{ label: "Trang chủ", href: "/" }, { label: "Chính sách bảo mật" }]}
         />
 
-        <h1 className="font-display text-3xl font-extrabold uppercase">
+        <h1 className="text-3xl font-extrabold text-heading">
           Chính sách bảo mật
         </h1>
 
@@ -20,7 +20,7 @@ export default function PrivacyPage() {
           bạn.
         </p>
 
-        <h2 className="font-display text-lg uppercase text-foreground">
+        <h2 className="text-lg text-foreground">
           Thu thập thông tin
         </h2>
         <p className="text-muted-foreground leading-relaxed">
@@ -29,7 +29,7 @@ export default function PrivacyPage() {
           thập một cách minh bạch và có sự đồng ý của bạn.
         </p>
 
-        <h2 className="font-display text-lg uppercase text-foreground">
+        <h2 className="text-lg text-foreground">
           Sử dụng và lưu trữ
         </h2>
         <p className="text-muted-foreground leading-relaxed">
@@ -38,7 +38,7 @@ export default function PrivacyPage() {
           chưa có sự cho phép của bạn.
         </p>
 
-        <h2 className="font-display text-lg uppercase text-foreground">
+        <h2 className="text-lg text-foreground">
           Quyền của khách hàng
         </h2>
         <p className="text-muted-foreground leading-relaxed">

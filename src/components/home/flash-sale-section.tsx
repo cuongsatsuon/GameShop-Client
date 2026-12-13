@@ -13,10 +13,10 @@ export async function FlashSaleSection() {
         <div className="flex flex-col gap-4 border-b border-border bg-gradient-brand-soft p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-brand shadow-glow">
-              <Zap className="h-5 w-5 text-white" />
+              <Zap className="h-5 w-5 text-[#6b0a10]" />
             </span>
             <div>
-              <h2 className="font-display text-2xl font-extrabold uppercase sm:text-3xl">
+              <h2 className="text-2xl font-extrabold sm:text-3xl text-heading">
                 Flash Sale <span className="text-gradient-brand">24H</span>
               </h2>
               <p className="text-sm text-muted-foreground">

@@ -42,16 +42,16 @@ export function RechargeForm() {
     } finally { setLoading(false); }
   }
 
-  const selectClass = "h-12 w-full appearance-none rounded-xl border border-input bg-secondary/60 px-4 pr-10 text-sm font-semibold text-foreground outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-500/20";
+  const selectClass = "h-12 w-full appearance-none rounded-xl border border-input bg-secondary/60 px-4 pr-10 text-sm font-semibold text-foreground outline-none transition focus:border-line focus:ring-2 focus:ring-ring/30";
 
   return (
     <form onSubmit={submit} className="surface overflow-hidden p-5 sm:p-7">
       <div className="flex items-center justify-between gap-3 border-b border-border pb-5">
         <div>
-          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-cyan-300"><CreditCard className="h-4 w-4" /> Nạp thẻ nhanh</p>
-          <h3 className="mt-2 text-xl font-extrabold text-white">Thêm số dư vào ví</h3>
+          <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-primary"><CreditCard className="h-4 w-4" /> Nạp thẻ nhanh</p>
+          <h3 className="mt-2 text-xl font-extrabold text-heading">Thêm số dư vào ví</h3>
         </div>
-        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-violet-500/15 text-violet-300"><Zap className="h-5 w-5" /></span>
+        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-gradient-brand text-[#6b0a10] shadow-glow"><Zap className="h-5 w-5" /></span>
       </div>
 
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
@@ -67,7 +67,7 @@ export function RechargeForm() {
         <div><FieldLabel>Số serial</FieldLabel><Input value={serial} onChange={(e) => setSerial(e.target.value)} placeholder="Nhập số serial" required className="h-12 rounded-xl" /></div>
       </div>
 
-      <p className="mt-5 flex items-start gap-2 rounded-xl border border-cyan-300/15 bg-cyan-300/5 px-3 py-2.5 text-xs leading-5 text-muted-foreground"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" />Chọn đúng loại thẻ và mệnh giá trước khi gửi. Thẻ khai sai thông tin có thể xử lý chậm.</p>
+      <p className="mt-5 flex items-start gap-2 rounded-xl border border-border bg-secondary/70 px-3 py-2.5 text-xs leading-5 text-muted-foreground"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />Chọn đúng loại thẻ và mệnh giá trước khi gửi. Thẻ khai sai thông tin có thể xử lý chậm.</p>
       {done && <p className="mt-3 rounded-xl bg-success/10 px-3 py-2 text-sm text-success">{done}</p>}
       {error && <p className="mt-3 rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>}
       <Button type="submit" variant="gradient" size="lg" className="mt-5 w-full rounded-xl" disabled={loading}><Zap className="h-4 w-4" />{loading ? "Đang xử lý..." : `Nạp thẻ ngay · ${formatVND(amount)}`}</Button>

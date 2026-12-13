@@ -33,7 +33,7 @@ export default function FaqPage() {
           items={[{ label: "Trang chủ", href: "/" }, { label: "Câu hỏi thường gặp" }]}
         />
 
-        <h1 className="font-display text-3xl font-extrabold uppercase">
+        <h1 className="text-3xl font-extrabold text-heading">
           Câu hỏi thường gặp
         </h1>
 

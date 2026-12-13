@@ -90,24 +90,24 @@ export function ItemsShop({ items, isLoggedIn }: { items: ItemProduct[]; isLogge
     <div>
       <div className="mb-4 flex items-end justify-between gap-3">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-cyan-300">Kho vật phẩm</p>
-          <h2 className="mt-1 font-display text-xl font-extrabold uppercase">Chọn item bạn cần</h2>
+          <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary">Kho vật phẩm</p>
+          <h2 className="mt-1 text-xl font-extrabold text-heading">Chọn item bạn cần</h2>
         </div>
         <span className="text-xs text-muted-foreground">{items.length} sản phẩm</span>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {items.map((item, index) => (
-          <article key={item.id} className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-violet-500/15 via-card to-cyan-500/5 transition duration-300 hover:-translate-y-1 hover:border-violet-300/40 hover:shadow-[0_20px_50px_-30px_rgba(124,58,237,.9)]">
-            <div className="relative aspect-square w-full overflow-hidden bg-violet-500/10">
+          <article key={item.id} className="group flex flex-col overflow-hidden surface frame-gold surface-hover">
+            <div className="relative aspect-square w-full overflow-hidden bg-secondary">
               <GameImage src={item.image || DEFAULT_IMAGE} alt={item.name} className="h-full w-full" sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 280px" />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-card/75 via-transparent to-transparent" />
-              <span className="absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-xl border border-white/15 bg-background/65 font-display text-xs font-black text-violet-100 backdrop-blur">{String(index + 1).padStart(2, "0")}</span>
-              <Sparkles className="absolute right-3 top-3 h-4 w-4 text-cyan-200 drop-shadow" />
+              <span className="absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-xl border border-border bg-background/65 font-display text-xs font-black text-foreground backdrop-blur">{String(index + 1).padStart(2, "0")}</span>
+              <Sparkles className="absolute right-3 top-3 h-4 w-4 text-[#f5a524] drop-shadow" />
             </div>
             <div className="flex flex-1 flex-col p-4">
-              <h3 className="line-clamp-2 font-bold text-white">{item.name}</h3>
-              <div className="mt-4 flex items-end justify-between gap-3 border-t border-white/10 pt-4">
+              <h3 className="line-clamp-2 font-bold text-heading">{item.name}</h3>
+              <div className="mt-4 flex items-end justify-between gap-3 border-t border-border pt-4">
                 <div><span className="block text-[10px] uppercase tracking-wide text-muted-foreground">Giá</span><span className="font-display text-lg font-extrabold text-primary">{formatVND(item.price)}</span></div>
                 <Button type="button" size="sm" variant="gradient" className="rounded-xl" onClick={() => chooseItem(item)}>Mua <ArrowRight className="h-3.5 w-3.5" /></Button>
               </div>
@@ -118,10 +118,10 @@ export function ItemsShop({ items, isLoggedIn }: { items: ItemProduct[]; isLogge
 
       {modalOpen && selected && (
         <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-4" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeModal(); }}>
-          <div role="dialog" aria-modal="true" aria-labelledby="item-dialog-title" className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-t-[2rem] border border-white/10 bg-card shadow-2xl sm:rounded-[2rem]">
+          <div role="dialog" aria-modal="true" aria-labelledby="item-dialog-title" className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-t-[2rem] border border-border bg-card shadow-2xl sm:rounded-[2rem]">
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-card/95 px-5 py-4 backdrop-blur sm:px-6">
-              <div><p className="text-[11px] font-bold uppercase tracking-[0.16em] text-cyan-300">Mua item</p><h2 id="item-dialog-title" className="mt-1 font-display text-lg font-extrabold uppercase">{selected.name}</h2></div>
-              <button type="button" onClick={closeModal} disabled={loading} className="grid h-10 w-10 place-items-center rounded-xl border border-border text-muted-foreground transition hover:bg-secondary hover:text-white" aria-label="Đóng"><X className="h-5 w-5" /></button>
+              <div><p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary">Mua item</p><h2 id="item-dialog-title" className="mt-1 text-lg font-extrabold text-heading">{selected.name}</h2></div>
+              <button type="button" onClick={closeModal} disabled={loading} className="grid h-10 w-10 place-items-center rounded-xl border border-border text-muted-foreground transition hover:bg-secondary hover:text-foreground" aria-label="Đóng"><X className="h-5 w-5" /></button>
             </div>
 
             {done ? (
@@ -133,11 +133,11 @@ export function ItemsShop({ items, isLoggedIn }: { items: ItemProduct[]; isLogge
               </div>
             ) : (
               <form onSubmit={buy} className="space-y-4 p-5 sm:p-6">
-                <div className="flex items-center justify-between rounded-2xl border border-violet-400/20 bg-gradient-brand-soft p-4"><span className="text-xs uppercase tracking-wide text-muted-foreground">Giá</span><span className="font-display text-3xl font-extrabold text-primary">{formatVND(selected.price)}</span></div>
+                <div className="flex items-center justify-between rounded-2xl border border-border bg-gradient-brand-soft p-4"><span className="text-xs uppercase tracking-wide text-muted-foreground">Giá</span><span className="font-display text-3xl font-extrabold text-primary">{formatVND(selected.price)}</span></div>
                 <div><FieldLabel>Tên tài khoản game</FieldLabel><Input value={target} onChange={(event) => setTarget(event.target.value)} placeholder="ID hoặc username" required /></div>
                 <div><FieldLabel>Mật khẩu (tuỳ chọn)</FieldLabel><Input type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="••••••" /></div>
                 <div><FieldLabel>Ghi chú</FieldLabel><Input value={note} onChange={(event) => setNote(event.target.value)} placeholder="Yêu cầu thêm..." /></div>
-                <p className="flex items-start gap-2 rounded-xl border border-cyan-300/15 bg-cyan-300/5 px-3 py-2.5 text-xs leading-5 text-muted-foreground"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" />Item được giao tự động trong 1–15 phút. Chỉ nhập mật khẩu khi loại item yêu cầu.</p>
+                <p className="flex items-start gap-2 rounded-xl border border-border bg-secondary/70 px-3 py-2.5 text-xs leading-5 text-muted-foreground"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />Item được giao tự động trong 1–15 phút. Chỉ nhập mật khẩu khi loại item yêu cầu.</p>
                 {error && <p className="rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>}
                 <Button type="submit" variant="gradient" size="lg" className="w-full rounded-xl" disabled={loading}><Zap className="h-4 w-4" /> {loading ? "Đang xử lý..." : `Mua ngay · ${formatVND(selected.price)}`}</Button>
               </form>

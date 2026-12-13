@@ -3,43 +3,110 @@
 @tailwind utilities;
 
 /*
- * Design tokens mirror the reference storefront 1:1 (shadcn/ui HSL convention).
- * Dark-first theme: crimson primary + orange accent on a near-black canvas.
+ * "Tết đỏ–vàng" theme (shadcn/ui HSL convention).
+ * Light (cream canvas) is the default; `.dark` and `.on-red` switch to the
+ * lacquer-red palette (header, ticker, hero, footer always render on red).
  */
 @layer base {
   :root {
-    --background: 251 42% 7%;
-    --foreground: 0 0% 98%;
+    --background: 37 100% 95%;          /* #fff5e4 */
+    --foreground: 357 73% 14%;          /* #3f0a0d */
 
-    --card: 250 34% 11%;
-    --card-foreground: 0 0% 98%;
+    --card: 43 100% 99%;                /* #fffdf8 */
+    --card-end: 39 100% 95%;            /* #fff6e6 */
+    --card-foreground: 357 73% 14%;
+    --card-border: 38 70% 51% / 0.55;   /* #d99a2b8c */
 
-    --popover: 240 12% 7%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 43 100% 99%;
+    --popover-foreground: 357 73% 14%;
 
-    --primary: 263 85% 62%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 0 74% 42%;               /* #b91c1c */
+    --primary-foreground: 40 100% 96%;
 
-    --secondary: 251 25% 17%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 39 100% 94%;           /* #fff4df */
+    --secondary-foreground: 357 73% 14%;
 
-    --muted: 251 22% 15%;
-    --muted-foreground: 247 13% 70%;
+    --muted: 36 85% 89%;                /* #fbe8cc */
+    --muted-foreground: 16 47% 37%;     /* #8a4a32 */
 
-    --accent: 188 92% 48%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 45 100% 65%;              /* #ffd24a */
+    --accent-foreground: 356 83% 23%;   /* #6b0a10 */
 
-    --destructive: 0 84% 55%;
+    --destructive: 0 72% 42%;
     --destructive-foreground: 0 0% 100%;
 
-    --success: 142 71% 45%;
+    --success: 142 72% 29%;             /* #15803d */
     --success-foreground: 0 0% 100%;
 
-    --border: 250 22% 21%;
-    --input: 250 23% 17%;
-    --ring: 263 85% 62%;
+    --border: 35 67% 76%;               /* #ecc999 */
+    --input: 34 62% 60%;                /* #d9a35a */
+    --ring: 38 70% 51%;
 
-    --radius: 0.875rem;
+    --heading: 11 79% 34%;              /* #9a2b12 section titles */
+    --line: 38 70% 51%;                 /* #d99a2b gold frame */
+    --frame-inner: 37 100% 95% / 0.9;
+    --ghost-bg: 0 0% 100% / 0.7;
+    --ghost-border: 31 74% 45% / 0.6;
+    --text-gold: linear-gradient(180deg, #c2410c 0%, #a15c07 100%);
+    --card-shadow: 0 10px 28px -18px rgb(120 50 10 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.8);
+    --cloud: url("/brand/clouds-light.svg");
+    --glow-a: rgb(255 200 90 / 0.35);
+    --glow-b: rgb(230 80 50 / 0.1);
+
+    --radius: 1rem;
+    color-scheme: light;
+  }
+
+  .dark,
+  .on-red {
+    --background: 357 77% 31%;          /* #8a1218 */
+    --foreground: 38 100% 96%;          /* #fff8ec */
+
+    --card: 357 70% 37%;                /* #a01c22 */
+    --card-end: 357 72% 32%;            /* #8e171d */
+    --card-foreground: 38 100% 96%;
+    --card-border: 38 74% 58% / 0.45;
+
+    --popover: 357 78% 26%;
+    --popover-foreground: 38 100% 96%;
+
+    --primary: 45 100% 65%;             /* #ffd24a */
+    --primary-foreground: 356 83% 23%;
+
+    --secondary: 357 78% 24%;           /* #6c0d13 */
+    --secondary-foreground: 38 100% 96%;
+
+    --muted: 357 80% 21%;
+    --muted-foreground: 30 82% 79%;     /* #f5c99c */
+
+    --accent: 45 100% 65%;
+    --accent-foreground: 356 83% 23%;
+
+    --destructive: 6 100% 80%;
+    --destructive-foreground: 356 83% 23%;
+
+    --success: 145 80% 80%;             /* #a6f4c5 */
+    --success-foreground: 150 75% 15%;
+
+    --border: 6 51% 50%;                /* #c0493d */
+    --input: 16 60% 53%;                /* #d0663f */
+    --ring: 45 100% 65%;
+
+    --heading: 46 100% 83%;             /* #ffe9a8 */
+    --line: 38 74% 58%;                 /* #e3a945 */
+    --frame-inner: 357 77% 31% / 0.6;
+    --ghost-bg: 356 79% 21% / 0.35;
+    --ghost-border: 45 100% 65% / 0.55;
+    --text-gold: linear-gradient(180deg, #fff6cc 0%, #ffd24a 55%, #f59e0b 100%);
+    --card-shadow: 0 10px 30px -18px rgb(60 0 5 / 0.8), inset 0 1px 0 rgb(255 233 168 / 0.12);
+    --cloud: url("/brand/clouds-dark.svg");
+    --glow-a: rgb(255 210 74 / 0.22);
+    --glow-b: rgb(255 150 60 / 0.16);
+    color-scheme: dark;
+  }
+
+  .on-red {
+    color: hsl(var(--foreground));
   }
 }
 
@@ -54,41 +121,104 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    /* Subtle ambient brand glows anchored to the top of the canvas. */
+    line-height: 1.6;
     background-image:
-      radial-gradient(60% 40% at 50% -8%, hsl(var(--primary) / 0.16), transparent 70%),
-      radial-gradient(50% 40% at 90% 0%, hsl(var(--accent) / 0.08), transparent 70%);
+      radial-gradient(900px 480px at 85% -8%, var(--glow-a), transparent 60%),
+      radial-gradient(700px 420px at -5% 25%, var(--glow-b), transparent 60%),
+      var(--cloud);
+    background-size: auto, auto, 280px auto;
     background-attachment: fixed;
   }
 
   ::selection {
-    @apply bg-primary/30 text-foreground;
+    background: hsl(var(--accent) / 0.55);
+    color: hsl(var(--accent-foreground));
   }
 }
 
 @layer components {
-  /* Section wrapper matching the reference container width. */
+  /* Section wrapper (max 80rem like the reference). */
   .container-page {
-    @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6;
+    @apply mx-auto w-full max-w-[1280px] px-4 sm:px-6;
   }
 
-  /* Gradient brand text used across display headings & the wordmark. */
+  /* Gold gradient text (adapts to light / red surfaces). */
   .text-gradient-brand {
-    @apply bg-gradient-brand bg-clip-text text-transparent;
+    background-image: var(--text-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   /* Card surface used by product / content cards. */
   .surface {
-    @apply rounded-lg border border-border bg-card;
+    background: linear-gradient(180deg, hsl(var(--card)), hsl(var(--card-end)));
+    border: 1px solid hsl(var(--card-border));
+    border-radius: var(--radius);
+    box-shadow: var(--card-shadow);
   }
 
   .surface-hover {
-    @apply transition-all duration-300 hover:border-primary/40 hover:shadow-glow;
+    @apply transition-all duration-300 hover:-translate-y-1;
+  }
+  .surface-hover:hover {
+    border-color: hsl(var(--line));
+  }
+
+  /* Double gold frame (product cards, hero). */
+  .frame-gold {
+    position: relative;
+    border: 1.5px solid hsl(var(--line));
+    box-shadow:
+      inset 0 0 0 4px hsl(var(--frame-inner)),
+      inset 0 0 0 5px rgb(255 210 74 / 0.35),
+      var(--card-shadow);
+  }
+
+  /* Gold "lacquer" button. */
+  .btn-gold {
+    position: relative;
+    overflow: hidden;
+    color: #6b0a10;
+    background: linear-gradient(135deg, #fff1b8 0%, #ffd24a 40%, #f5a524 100%);
+    box-shadow:
+      0 6px 18px -8px rgb(255 190 40 / 0.9),
+      inset 0 1px 0 rgb(255 255 255 / 0.6),
+      inset 0 -2px 0 rgb(180 90 0 / 0.35);
+  }
+  .btn-gold::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.55) 50%, transparent 70%);
+    transform: translateX(-120%);
+    animation: gold-sheen 4.5s ease-in-out infinite;
+  }
+  .btn-gold:hover {
+    filter: brightness(1.05);
+  }
+
+  .btn-ghost {
+    color: hsl(var(--foreground));
+    background: hsl(var(--ghost-bg));
+    border: 1px solid hsl(var(--ghost-border));
+  }
+
+  /* Section heading text colour. */
+  .text-heading {
+    color: hsl(var(--heading));
+  }
+
+  /* Red lacquer panel (hero / promo blocks). */
+  .panel-red {
+    background:
+      radial-gradient(600px 300px at 80% 0%, rgb(255 210 74 / 0.18), transparent 60%),
+      linear-gradient(135deg, #a3171e 0%, #8a1218 45%, #6b0a10 100%);
   }
 }
 
 @layer utilities {
-  /* Hide scrollbar for horizontal scroller regions (carriers, thumbnails). */
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
@@ -97,22 +227,9 @@
     scrollbar-width: none;
   }
 
-  /* Mask both edges of a marquee row. */
   .mask-fade-x {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 6%,
-      #000 94%,
-      transparent
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      #000 6%,
-      #000 94%,
-      transparent
-    );
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
   }
 
   .line-clamp-2 {
@@ -128,4 +245,14 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
+}
+
+@keyframes gold-sheen {
+  0%, 60% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-gold::after { animation: none; display: none; }
+  .animate-marquee { animation: none; }
 }

@@ -10,7 +10,7 @@ export default function TermsPage() {
           items={[{ label: "Trang chủ", href: "/" }, { label: "Điều khoản sử dụng" }]}
         />
 
-        <h1 className="font-display text-3xl font-extrabold uppercase">
+        <h1 className="text-3xl font-extrabold text-heading">
           Điều khoản sử dụng
         </h1>
 
@@ -20,7 +20,7 @@ export default function TermsPage() {
           trình giao dịch.
         </p>
 
-        <h2 className="font-display text-lg uppercase text-foreground">
+        <h2 className="text-lg text-foreground">
           Quyền và nghĩa vụ
         </h2>
         <p className="text-muted-foreground leading-relaxed">
@@ -29,7 +29,7 @@ export default function TermsPage() {
           đích xấu đều bị nghiêm cấm và có thể bị khóa tài khoản.
         </p>
 
-        <h2 className="font-display text-lg uppercase text-foreground">
+        <h2 className="text-lg text-foreground">
           Giao dịch và thanh toán
         </h2>
         <p className="text-muted-foreground leading-relaxed">
@@ -38,7 +38,7 @@ export default function TermsPage() {
           thông qua bên thứ ba không được ủy quyền.
         </p>
 
-        <h2 className="font-display text-lg uppercase text-foreground">
+        <h2 className="text-lg text-foreground">
           Thay đổi điều khoản
         </h2>
         <p className="text-muted-foreground leading-relaxed">

@@ -43,7 +43,7 @@ export default async function AccountTransactionsPage() {
 
   return (
     <div className="space-y-4">
-      <h2 className="font-display text-lg font-bold uppercase">Lịch sử ví ({data.length})</h2>
+      <h2 className="text-lg font-bold text-heading">Lịch sử ví ({data.length})</h2>
 
       {data.length === 0 ? (
         <div className="surface flex flex-col items-center gap-2 py-14 text-center text-muted-foreground">

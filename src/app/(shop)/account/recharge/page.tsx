@@ -31,7 +31,7 @@ export default async function AccountRechargePage() {
 
   return (
     <div className="space-y-6">
-      <h2 className="font-display text-lg font-bold uppercase">Nạp tiền vào ví</h2>
+      <h2 className="text-lg font-bold text-heading">Nạp tiền vào ví</h2>
 
       <div className="max-w-3xl">
         <div className="space-y-2">

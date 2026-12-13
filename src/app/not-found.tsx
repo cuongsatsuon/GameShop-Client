@@ -9,7 +9,7 @@ export default function NotFound() {
           <BrandLogo withTagline={false} href="/" />
         </div>
         <p className="font-display text-7xl font-extrabold text-gradient-brand">404</p>
-        <h1 className="font-display text-2xl font-bold uppercase">
+        <h1 className="text-2xl font-bold text-heading">
           Trang không tồn tại
         </h1>
         <p className="text-muted-foreground">

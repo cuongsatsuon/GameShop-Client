@@ -36,7 +36,7 @@ export default async function SpinPage() {
         <Badge variant="accent">
           <Sparkles className="h-3 w-3" /> Sự kiện đặc biệt
         </Badge>
-        <h1 className="mt-3 font-display text-4xl font-extrabold uppercase text-gradient-brand">
+        <h1 className="mt-3 text-4xl font-extrabold text-gradient-brand">
           {wheel?.name ?? "Vòng Quay May Mắn"}
         </h1>
         <p className="mt-2 text-sm text-muted-foreground">
@@ -56,7 +56,7 @@ export default async function SpinPage() {
 
           <div className="space-y-6">
             <div className="surface p-5">
-              <h2 className="flex items-center gap-2 font-display text-sm uppercase">
+              <h2 className="flex items-center gap-2 text-sm text-heading">
                 <Gift className="h-4 w-4 text-primary" /> Phần thưởng
               </h2>
               <div className="space-y-1">
@@ -79,7 +79,7 @@ export default async function SpinPage() {
             </div>
 
             <div className="surface p-5">
-              <h2 className="flex items-center gap-2 font-display text-sm uppercase">
+              <h2 className="flex items-center gap-2 text-sm text-heading">
                 <History className="h-4 w-4 text-primary" /> Người trúng gần đây
               </h2>
               <div className="space-y-1">

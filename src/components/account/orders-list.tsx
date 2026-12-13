@@ -39,7 +39,7 @@ export function OrdersList({ orders }: { orders: UiOrder[] }) {
   if (orders.length === 0) {
     return (
       <div className="space-y-4">
-        <h2 className="font-display text-lg font-bold uppercase">Đơn hàng (0)</h2>
+        <h2 className="text-lg font-bold text-heading">Đơn hàng (0)</h2>
         <div className="surface flex flex-col items-center gap-2 py-14 text-center text-muted-foreground">
           <Package className="h-8 w-8" />
           <p className="text-sm">Bạn chưa có đơn hàng nào.</p>
@@ -50,7 +50,7 @@ export function OrdersList({ orders }: { orders: UiOrder[] }) {
 
   return (
     <div className="space-y-4">
-      <h2 className="font-display text-lg font-bold uppercase">Đơn hàng ({orders.length})</h2>
+      <h2 className="text-lg font-bold text-heading">Đơn hàng ({orders.length})</h2>
       <div className="space-y-3">
         {orders.map((o) => {
           const hasItems = !!o.items && o.items.length > 0;

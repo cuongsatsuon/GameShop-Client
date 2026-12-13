@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Eye, Flame, ShoppingCart, Zap } from "lucide-react";
+import { ChevronRight, Eye, Flame, Zap } from "lucide-react";
 import type { Account } from "@/types";
 import { Badge } from "@/components/ui/badge";
 import { GameImage } from "@/components/ui/game-image";
@@ -8,7 +8,7 @@ import { cn, discountPercent, formatNumber, formatVND } from "@/lib/utils";
 /** A single spec chip (rank / tướng / skin). */
 function Spec({ label, value }: { label: string; value: string | number }) {
   return (
-    <span className="inline-flex items-center gap-1 rounded-md bg-secondary/70 px-1.5 py-0.5 text-[11px] text-muted-foreground">
+    <span className="inline-flex items-center gap-1 rounded-full border border-border bg-secondary/80 px-2 py-0.5 text-[11px] text-muted-foreground">
       {label}:<span className="font-semibold text-foreground">{value}</span>
     </span>
   );
@@ -27,14 +27,14 @@ export function AccountCard({ account, className }: { account: Account; classNam
     <Link
       href={`/nick/${account.id}`}
       className={cn(
-        "surface surface-hover group flex flex-col overflow-hidden",
+        "surface frame-gold surface-hover group flex flex-col overflow-hidden",
         account.isSold && "pointer-events-none opacity-80",
         className
       )}
     >
-      <div className="relative aspect-[16/10]">
+      <div className="relative m-1.5 mb-0 aspect-[16/10] overflow-hidden rounded-[0.7rem]">
         <GameImage src={account.images[0]} alt={`Nick #${account.id}`} className="h-full w-full" />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
         {/* Top-left status badges */}
         <div className="absolute left-2 top-2 flex flex-col items-start gap-1">
@@ -64,8 +64,8 @@ export function AccountCard({ account, className }: { account: Account; classNam
         </div>
 
         {account.isSold && (
-          <div className="absolute inset-0 grid place-items-center bg-background/60">
-            <span className="rounded-md border border-border bg-background/90 px-4 py-1.5 text-sm font-bold uppercase tracking-wide text-muted-foreground">
+          <div className="absolute inset-0 grid place-items-center bg-black/45">
+            <span className="rounded-full border border-[#ffd24a]/60 bg-[#5e0b10]/90 text-[#ffe9a8] px-4 py-1.5 text-sm font-bold uppercase tracking-wide">
               Đã bán
             </span>
           </div>
@@ -78,7 +78,7 @@ export function AccountCard({ account, className }: { account: Account; classNam
           <span className="uppercase tracking-wide">{account.game}</span>
         </div>
 
-        <h3 className="line-clamp-2 text-sm font-semibold text-foreground">
+        <h3 className="line-clamp-2 text-[15px] font-bold text-heading">
           {account.game} · {account.tier}
         </h3>
 
@@ -97,19 +97,17 @@ export function AccountCard({ account, className }: { account: Account; classNam
           )}
         </div>
 
-        <div className="mt-auto flex items-end justify-between pt-1">
-          <div className="flex flex-col leading-none">
+        <div className="mt-auto flex flex-col gap-2 pt-1">
+          <div className="flex items-baseline gap-2 leading-none">
+            <span className="text-lg font-extrabold text-primary">{formatVND(account.price)}</span>
             {account.originalPrice && (
               <span className="text-xs text-muted-foreground line-through">
                 {formatVND(account.originalPrice)}
               </span>
             )}
-            <span className="font-display text-lg font-bold text-primary">
-              {formatVND(account.price)}
-            </span>
           </div>
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-primary/15 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-            <ShoppingCart className="h-4 w-4" />
+          <span className="btn-gold inline-flex h-9 items-center justify-center gap-1 rounded-[0.6rem] text-sm font-bold">
+            {account.isSold ? "Đã bán" : "Xem chi tiết"} <ChevronRight className="h-4 w-4" />
           </span>
         </div>
       </div>

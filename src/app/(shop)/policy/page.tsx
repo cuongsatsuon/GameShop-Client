@@ -10,7 +10,7 @@ export default function WarrantyPolicyPage() {
           items={[{ label: "Trang chủ", href: "/" }, { label: "Chính sách bảo hành" }]}
         />
 
-        <h1 className="font-display text-3xl font-extrabold uppercase">
+        <h1 className="text-3xl font-extrabold text-heading">
           Chính sách bảo hành
         </h1>
 
@@ -20,7 +20,7 @@ export default function WarrantyPolicyPage() {
           ngũ hỗ trợ sẽ xử lý nhanh chóng và minh bạch.
         </p>
 
-        <h2 className="font-display text-lg uppercase text-foreground">
+        <h2 className="text-lg text-foreground">
           Phạm vi bảo hành
         </h2>
         <p className="text-muted-foreground leading-relaxed">
@@ -30,7 +30,7 @@ export default function WarrantyPolicyPage() {
           không nằm trong phạm vi này.
         </p>
 
-        <h2 className="font-display text-lg uppercase text-foreground">
+        <h2 className="text-lg text-foreground">
           Quy trình xử lý
         </h2>
         <p className="text-muted-foreground leading-relaxed">
@@ -39,7 +39,7 @@ export default function WarrantyPolicyPage() {
           tiền tùy theo tình huống cụ thể.
         </p>
 
-        <h2 className="font-display text-lg uppercase text-foreground">
+        <h2 className="text-lg text-foreground">
           Cam kết
         </h2>
         <p className="text-muted-foreground leading-relaxed">

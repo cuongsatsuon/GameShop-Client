@@ -51,7 +51,7 @@ export function BlogIndex() {
           </div>
           <div className="flex flex-col gap-3 p-6">
             <Badge variant="gradient">Bài viết nổi bật</Badge>
-            <h2 className="font-display text-2xl font-extrabold uppercase group-hover:text-primary">
+            <h2 className="text-2xl font-extrabold group-hover:text-primary">
               {featured.title}
             </h2>
             <p className="text-sm text-muted-foreground">{featured.excerpt}</p>

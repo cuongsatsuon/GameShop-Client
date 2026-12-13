@@ -15,12 +15,17 @@ export const siteConfig = {
 
 /** Primary navigation shown in the header. */
 export const mainNav = [
-  { label: "Trang chủ", href: "/" },
+  { label: "Khám phá", href: "/" },
   { label: "Account Roblox", href: "/nick" },
   { label: "Blox Fruits", href: "/nick?q=blox" },
-  { label: "Vật phẩm", href: "/items" },
-  { label: "Hướng dẫn", href: "/policy/faq" },
+  { label: "Vật phẩm & Robux", href: "/items" },
+  { label: "Dịch vụ cày thuê", href: "/service" },
+  { label: "Vòng quay", href: "/spin" },
+  { label: "Hướng dẫn mua", href: "/policy/faq" },
 ] as const;
+
+/** Short seasonal greeting shown on the right of the nav bar. */
+export const navGreeting = "Tết sum vầy – săn acc phát tài";
 
 /** Mobile carriers for the card top-up widget. */
 export const carriers: Carrier[] = [

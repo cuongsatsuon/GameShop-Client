@@ -17,7 +17,7 @@ export function AuthShell({ children, heading1, heading2, subtitle }: AuthShellP
   return (
     <div className="grid min-h-[70vh] items-center gap-10 py-8 lg:grid-cols-2">
       <div className="order-2 lg:order-1">
-        <h1 className="font-display text-4xl font-extrabold uppercase sm:text-5xl">
+        <h1 className="text-4xl font-extrabold sm:text-5xl text-heading">
           {heading1}
           <br />
           <span className="text-gradient-brand">{heading2}</span>

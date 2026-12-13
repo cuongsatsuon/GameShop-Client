@@ -10,7 +10,7 @@ export default function BlogPage() {
       <Breadcrumb items={[{ label: "Trang chủ", href: "/" }, { label: "Tin tức" }]} />
 
       <div className="space-y-1">
-        <h1 className="font-display text-3xl font-extrabold uppercase">
+        <h1 className="text-3xl font-extrabold text-heading">
           Tin Tức & <span className="text-gradient-brand">Sự Kiện</span>
         </h1>
         <p className="text-sm text-muted-foreground">

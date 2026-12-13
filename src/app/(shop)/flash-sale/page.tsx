@@ -16,10 +16,10 @@ export default function FlashSalePage() {
       <div className="surface overflow-hidden bg-gradient-brand-soft p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <span className="grid h-12 w-12 place-items-center rounded-xl bg-gradient-brand shadow-glow">
-            <Zap className="h-6 w-6 text-white" />
+            <Zap className="h-6 w-6 text-[#6b0a10]" />
           </span>
           <div>
-            <h1 className="font-display text-3xl font-extrabold uppercase">
+            <h1 className="text-3xl font-extrabold text-heading">
               Flash Sale <span className="text-gradient-brand">24H</span>
             </h1>
             <p className="text-sm text-muted-foreground">

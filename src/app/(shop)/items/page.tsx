@@ -20,7 +20,7 @@ export default async function ItemsPage() {
       <Breadcrumb items={[{ label: "Trang chủ", href: "/" }, { label: "Mua Items" }]} />
 
       <div>
-        <h1 className="font-display text-3xl font-extrabold uppercase">
+        <h1 className="text-3xl font-extrabold text-heading">
           Mua <span className="text-gradient-brand">Items / Tài Nguyên</span>
         </h1>
         <p className="text-sm text-muted-foreground">

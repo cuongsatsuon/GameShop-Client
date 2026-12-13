@@ -43,7 +43,7 @@ export function HeroCarousel() {
                 {slide.badge}
               </Badge>
             )}
-            <h2 className="max-w-md font-display text-2xl font-extrabold uppercase leading-tight sm:text-4xl">
+            <h2 className="max-w-md text-2xl font-extrabold leading-tight sm:text-4xl text-heading">
               {slide.title}
             </h2>
             <p className="mt-2 max-w-md text-sm text-muted-foreground sm:text-base">

@@ -45,7 +45,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
 
   return (
     <form onSubmit={handleSubmit} className="surface w-full max-w-md space-y-4 p-6 sm:p-8">
-      <h2 className="font-display text-2xl font-extrabold uppercase">
+      <h2 className="text-2xl font-extrabold text-heading">
         {isLogin ? "Đăng nhập" : "Đăng ký"}
       </h2>
       <p className="text-sm text-muted-foreground">

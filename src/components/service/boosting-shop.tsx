@@ -114,8 +114,8 @@ export function BoostingShop({ games, isLoggedIn }: { games: BoostingGame[]; isL
             <section key={service.id}>
               <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
                 <div>
-                  {service.typeCategory && <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.16em] text-cyan-300">{service.typeCategory}</p>}
-                  <h2 className="font-display text-xl font-extrabold uppercase text-white">{service.name}</h2>
+                  {service.typeCategory && <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.16em] text-primary">{service.typeCategory}</p>}
+                  <h2 className="text-xl font-extrabold text-heading">{service.name}</h2>
                   {service.note && <p className="mt-1 text-sm text-muted-foreground">{service.note}</p>}
                 </div>
                 <span className="text-xs text-muted-foreground">{service.packages.length} gói dịch vụ</span>
@@ -126,17 +126,17 @@ export function BoostingShop({ games, isLoggedIn }: { games: BoostingGame[]; isL
               ) : (
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {service.packages.map((pkg, index) => (
-                    <article key={pkg.id} className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-violet-500/15 via-card to-cyan-500/5 transition duration-300 hover:-translate-y-1 hover:border-violet-300/40 hover:shadow-[0_20px_50px_-30px_rgba(124,58,237,.9)]">
-                      <div className="relative aspect-square w-full shrink-0 overflow-hidden bg-violet-500/10">
+                    <article key={pkg.id} className="group flex flex-col overflow-hidden surface frame-gold surface-hover">
+                      <div className="relative aspect-square w-full shrink-0 overflow-hidden bg-secondary">
                         <Image src="/images/services/service-default.png" alt="Minh họa dịch vụ nâng cấp account Roblox" fill sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 280px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                         <div className="absolute inset-0 bg-gradient-to-t from-card/70 via-transparent to-transparent" />
-                        <span className="absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-xl border border-white/15 bg-background/65 font-display text-xs font-black text-violet-100 backdrop-blur">{String(index + 1).padStart(2, "0")}</span>
-                        <Sparkles className="absolute right-3 top-3 h-4 w-4 text-cyan-200 drop-shadow" />
+                        <span className="absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-xl border border-border bg-background/65 font-display text-xs font-black text-foreground backdrop-blur">{String(index + 1).padStart(2, "0")}</span>
+                        <Sparkles className="absolute right-3 top-3 h-4 w-4 text-[#f5a524] drop-shadow" />
                       </div>
                       <div className="flex min-w-0 flex-1 flex-col p-4">
-                        <h3 className="line-clamp-2 font-bold text-white">{pkg.name}</h3>
-                        <p className="mt-2 flex items-start gap-1.5 text-xs leading-5 text-muted-foreground"><Clock3 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cyan-300" /> {pkg.rules || "Thời gian thực hiện theo tiến độ gói"}</p>
-                        <div className="mt-auto flex items-end justify-between gap-3 border-t border-white/10 pt-4">
+                        <h3 className="line-clamp-2 font-bold text-heading">{pkg.name}</h3>
+                        <p className="mt-2 flex items-start gap-1.5 text-xs leading-5 text-muted-foreground"><Clock3 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" /> {pkg.rules || "Thời gian thực hiện theo tiến độ gói"}</p>
+                        <div className="mt-auto flex items-end justify-between gap-3 border-t border-border pt-4">
                           <div><span className="block text-[10px] uppercase tracking-wide text-muted-foreground">Giá gói</span><span className="font-display text-lg font-extrabold text-primary">{formatVND(pkg.price)}</span></div>
                           <Button type="button" size="sm" variant="gradient" className="rounded-xl" onClick={() => choosePackage(pkg.id)}>Chọn <ArrowRight className="h-3.5 w-3.5" /></Button>
                         </div>
@@ -152,10 +152,10 @@ export function BoostingShop({ games, isLoggedIn }: { games: BoostingGame[]; isL
 
       {modalOpen && selected && (
         <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-4" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) closeModal(); }}>
-          <div role="dialog" aria-modal="true" aria-labelledby="boosting-dialog-title" className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-t-[2rem] border border-white/10 bg-card shadow-2xl sm:rounded-[2rem]">
+          <div role="dialog" aria-modal="true" aria-labelledby="boosting-dialog-title" className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-t-[2rem] border border-border bg-card shadow-2xl sm:rounded-[2rem]">
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border bg-card/95 px-5 py-4 backdrop-blur sm:px-6">
-              <div><p className="text-[11px] font-bold uppercase tracking-[0.16em] text-cyan-300">Đặt dịch vụ</p><h2 id="boosting-dialog-title" className="mt-1 font-display text-lg font-extrabold uppercase">Xác nhận gói đã chọn</h2></div>
-              <button type="button" onClick={closeModal} disabled={loading} className="grid h-10 w-10 place-items-center rounded-xl border border-border text-muted-foreground transition hover:bg-secondary hover:text-white" aria-label="Đóng"><X className="h-5 w-5" /></button>
+              <div><p className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary">Đặt dịch vụ</p><h2 id="boosting-dialog-title" className="mt-1 text-lg font-extrabold text-heading">Xác nhận gói đã chọn</h2></div>
+              <button type="button" onClick={closeModal} disabled={loading} className="grid h-10 w-10 place-items-center rounded-xl border border-border text-muted-foreground transition hover:bg-secondary hover:text-foreground" aria-label="Đóng"><X className="h-5 w-5" /></button>
             </div>
 
             {done ? (
@@ -167,16 +167,16 @@ export function BoostingShop({ games, isLoggedIn }: { games: BoostingGame[]; isL
               </div>
             ) : (
               <form onSubmit={buy} className="space-y-4 p-5 sm:p-6">
-                <div className="rounded-2xl border border-violet-400/20 bg-gradient-brand-soft p-4">
+                <div className="rounded-2xl border border-border bg-gradient-brand-soft p-4">
                   <p className="text-[11px] uppercase tracking-wide text-muted-foreground">{selected.game.name} · {selected.service.name}</p>
-                  <p className="mt-1 font-semibold text-white">{selected.pkg.name}</p>
+                  <p className="mt-1 font-semibold text-foreground">{selected.pkg.name}</p>
                   <p className="mt-1 font-display text-2xl font-extrabold text-primary">{formatVND(selected.pkg.price)}</p>
                 </div>
                 <div><FieldLabel>Tên tài khoản game</FieldLabel><Input value={target} onChange={(event) => setTarget(event.target.value)} placeholder="ID hoặc username" required /></div>
                 <div><FieldLabel>Mật khẩu</FieldLabel><Input type="password" value={password} onChange={(event) => setPassword(event.target.value)} placeholder="••••••" required /></div>
                 <div><FieldLabel>Thông tin thêm (tuỳ chọn)</FieldLabel><Input value={extra} onChange={(event) => setExtra(event.target.value)} placeholder="Mã đăng nhập, ghi chú bảo mật..." /></div>
                 <div><FieldLabel>Ghi chú</FieldLabel><Input value={note} onChange={(event) => setNote(event.target.value)} placeholder="Yêu cầu thêm..." /></div>
-                <p className="flex items-start gap-2 rounded-xl border border-cyan-300/15 bg-cyan-300/5 px-3 py-2.5 text-xs leading-5 text-muted-foreground"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-cyan-300" />Thông tin chỉ được sử dụng để thực hiện gói dịch vụ. Hãy đổi mật khẩu sau khi hoàn tất.</p>
+                <p className="flex items-start gap-2 rounded-xl border border-border bg-secondary/70 px-3 py-2.5 text-xs leading-5 text-muted-foreground"><ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" />Thông tin chỉ được sử dụng để thực hiện gói dịch vụ. Hãy đổi mật khẩu sau khi hoàn tất.</p>
                 {error && <p className="rounded-xl bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>}
                 <Button type="submit" variant="gradient" size="lg" className="w-full rounded-xl" disabled={loading}><Zap className="h-4 w-4" /> {loading ? "Đang đặt..." : `Đặt gói · ${formatVND(selected.pkg.price)}`}</Button>
               </form>

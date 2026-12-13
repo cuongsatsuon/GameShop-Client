@@ -64,7 +64,7 @@ export default async function ServicePage() {
       <Breadcrumb items={[{ label: "Trang chủ", href: "/" }, { label: "Dịch vụ cày thuê" }]} />
 
       <header className="space-y-2">
-        <h1 className="font-display text-3xl font-extrabold uppercase">
+        <h1 className="text-3xl font-extrabold text-heading">
           Dịch Vụ <span className="text-gradient-brand">Cày Thuê</span>
         </h1>
         <p className="text-sm text-muted-foreground">
